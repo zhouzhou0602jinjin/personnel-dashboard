@@ -12,17 +12,17 @@ def freeze_last_month(item_list, last_month='10月'):
             item['weeklyJoinCount'] = 0
             item['weeklyLeaveCount'] = 0
 
-freeze_last_month(data['companyTotal'])
+freeze_last_month(data['companyTotal'], last_month='11月')
 for org in data['organizations']:
-    freeze_last_month(org['monthly'])
-freeze_last_month(data['zxwSubTotal'])
+    freeze_last_month(org['monthly'], last_month='11月')
+freeze_last_month(data['zxwSubTotal'], last_month='11月')
 for dept in data['zxwSubDepartments']:
-    freeze_last_month(dept['monthly'])
+    freeze_last_month(dept['monthly'], last_month='11月')
     if 'children' in dept:
         for child in dept['children']:
-            freeze_last_month(child['monthly'])
-freeze_last_month(data['sjsData']['monthly'])
-print('已固定10月数据（weeklyJoin/Leave清零）')
+            freeze_last_month(child['monthly'], last_month='11月')
+freeze_last_month(data['sjsData']['monthly'], last_month='11月')
+print('已固定11月数据（weeklyJoin/Leave清零）')
 
 # 读取底表（已翻月，仅含11月数据）
 df = pd.read_excel('人员数据自动化看板底表.xlsx', sheet_name='总人员')
@@ -44,14 +44,14 @@ fulltime = df[df['用工类型'] == '全职']
 join_mon = join_df[(join_df['入职日期'] >= '2026-11-01') & (join_df['入职日期'] <= '2026-11-30')]
 leave_mon = leave_df[(leave_df['离职日期'] >= '2026-11-01') & (leave_df['离职日期'] <= '2026-11-30')]
 
-# 本周 11/16 - 11/20
-start_week = pd.Timestamp('2026-11-23')
-end_week = pd.Timestamp('2026-11-27')
+# 本周 11/28 - 11/30
+start_week = pd.Timestamp('2026-11-28')
+end_week = pd.Timestamp('2026-11-30')
 weekly_join = join_df[(join_df['入职日期'] >= start_week) & (join_df['入职日期'] <= end_week)]
 weekly_leave = leave_df[(leave_df['离职日期'] >= start_week) & (leave_df['离职日期'] <= end_week)]
 
 # ========== 更新 updateDate ==========
-data['updateDate'] = '2026年11月27日'
+data['updateDate'] = '2026年11月30日'
 
 # ========== 辅助函数 ==========
 def add_or_update_monthly(org_list, month, updates):

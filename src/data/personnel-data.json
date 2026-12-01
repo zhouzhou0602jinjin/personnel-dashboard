@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026年11月27日",
+  "updateDate": "2026年11月30日",
   "analysisNotes": [],
   "companyTotal": [
     {
@@ -114,13 +114,13 @@
     },
     {
       "month": "11月",
-      "startCount": 513,
-      "fullTime": 511,
+      "startCount": 512,
+      "fullTime": 510,
       "intern": 2,
-      "joinCount": 14,
-      "leaveCount": 9,
-      "netChange": 5,
-      "weeklyJoinCount": 2,
+      "joinCount": 15,
+      "leaveCount": 11,
+      "netChange": 4,
+      "weeklyJoinCount": 1,
       "weeklyLeaveCount": 2
     }
   ],
@@ -373,7 +373,7 @@
           "leaveCount": 1,
           "netChange": 0,
           "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 1
+          "weeklyLeaveCount": 0
         }
       ]
     },
@@ -621,11 +621,11 @@
           "startCount": 319,
           "fullTime": 319,
           "intern": 0,
-          "joinCount": 12,
-          "leaveCount": 5,
+          "joinCount": 13,
+          "leaveCount": 6,
           "netChange": 7,
-          "weeklyJoinCount": 2,
-          "weeklyLeaveCount": 0
+          "weeklyJoinCount": 1,
+          "weeklyLeaveCount": 1
         }
       ]
     },
@@ -968,14 +968,14 @@
       "monthly": [
         {
           "month": "11月",
-          "startCount": 25,
-          "fullTime": 25,
+          "startCount": 24,
+          "fullTime": 24,
           "intern": 0,
           "joinCount": 0,
-          "leaveCount": 1,
-          "netChange": -1,
+          "leaveCount": 2,
+          "netChange": -2,
           "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 0
+          "weeklyLeaveCount": 1
         }
       ]
     }
@@ -1096,11 +1096,11 @@
       "startCount": 319,
       "fullTime": 319,
       "intern": 0,
-      "joinCount": 12,
-      "leaveCount": 5,
+      "joinCount": 13,
+      "leaveCount": 6,
       "netChange": 7,
-      "weeklyJoinCount": 2,
-      "weeklyLeaveCount": 0
+      "weeklyJoinCount": 1,
+      "weeklyLeaveCount": 1
     }
   ],
   "zxwSubDepartments": [
@@ -2857,13 +2857,13 @@
         },
         {
           "month": "11月",
-          "startCount": 24,
-          "fullTime": 24,
+          "startCount": 25,
+          "fullTime": 25,
           "intern": 0,
-          "joinCount": 2,
+          "joinCount": 3,
           "leaveCount": 0,
-          "netChange": 2,
-          "weeklyJoinCount": 0,
+          "netChange": 3,
+          "weeklyJoinCount": 1,
           "weeklyLeaveCount": 0
         }
       ],
@@ -2983,13 +2983,13 @@
             },
             {
               "month": "11月",
-              "startCount": 15,
-              "fullTime": 15,
+              "startCount": 16,
+              "fullTime": 16,
               "intern": 0,
-              "joinCount": 2,
+              "joinCount": 3,
               "leaveCount": 0,
-              "netChange": 2,
-              "weeklyJoinCount": 0,
+              "netChange": 3,
+              "weeklyJoinCount": 1,
               "weeklyLeaveCount": 0
             }
           ]
@@ -3325,7 +3325,7 @@
           "joinCount": 3,
           "leaveCount": 2,
           "netChange": 1,
-          "weeklyJoinCount": 1,
+          "weeklyJoinCount": 0,
           "weeklyLeaveCount": 0
         }
       ],
@@ -3451,7 +3451,7 @@
               "joinCount": 1,
               "leaveCount": 1,
               "netChange": 0,
-              "weeklyJoinCount": 1,
+              "weeklyJoinCount": 0,
               "weeklyLeaveCount": 0
             }
           ]
@@ -5511,7 +5511,7 @@
           "joinCount": 2,
           "leaveCount": 0,
           "netChange": 2,
-          "weeklyJoinCount": 1,
+          "weeklyJoinCount": 0,
           "weeklyLeaveCount": 0
         }
       ]
@@ -5757,14 +5757,14 @@
         },
         {
           "month": "11月",
-          "startCount": 7,
-          "fullTime": 7,
+          "startCount": 6,
+          "fullTime": 6,
           "intern": 0,
           "joinCount": 0,
-          "leaveCount": 0,
-          "netChange": 0,
+          "leaveCount": 1,
+          "netChange": -1,
           "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 0
+          "weeklyLeaveCount": 1
         }
       ]
     },

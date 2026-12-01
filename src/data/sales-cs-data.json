@@ -1,7 +1,7 @@
 {
-  "updateDate": "2026年11月27日",
+  "updateDate": "2026年11月30日",
   "summary": {
-    "salesSpecialist": 62,
+    "salesSpecialist": 63,
     "salesManager": 10,
     "csManager": 8,
     "csSupervisor": 15,
@@ -169,7 +169,7 @@
     {
       "regionName": "沪浙片区",
       "summary": {
-        "salesSpecialist": 8,
+        "salesSpecialist": 9,
         "salesManager": 1,
         "csManager": 1,
         "csSupervisor": 0,
@@ -185,7 +185,7 @@
           "cities": [
             "上海"
           ],
-          "salesSpecialist": 6,
+          "salesSpecialist": 7,
           "salesManager": 1,
           "csManager": 1,
           "csSupervisor": 0,
