@@ -24,34 +24,56 @@ for dept in data['zxwSubDepartments']:
 freeze_last_month(data['sjsData']['monthly'], last_month='11月')
 print('已固定11月数据（weeklyJoin/Leave清零）')
 
-# 读取底表（已翻月，仅含11月数据）
+# 读取底表（已翻月，本月sheet仅含当月数据；年度累计含全年）
 df = pd.read_excel('人员数据自动化看板底表.xlsx', sheet_name='总人员')
 join_df = pd.read_excel('人员数据自动化看板底表.xlsx', sheet_name='本月入职人员')
 leave_df = pd.read_excel('人员数据自动化看板底表.xlsx', sheet_name='本月离职人员')
+# 年度累计：用来统计本周（避免翻月时上月末数据从本月sheet丢失）
+join_cum = pd.read_excel('人员数据自动化看板底表.xlsx', sheet_name='2026年累计入职')
+leave_cum = pd.read_excel('人员数据自动化看板底表.xlsx', sheet_name='2026年累计离职')
 
 join_df['入职日期'] = pd.to_datetime(join_df['入职日期'])
 leave_df['离职日期'] = pd.to_datetime(leave_df['离职日期'])
+join_cum['入职日期'] = pd.to_datetime(join_cum['入职日期'], errors='coerce')
+leave_cum['最后离职日'] = pd.to_datetime(leave_cum['最后离职日'], errors='coerce')
 
 # 组织架构归并：数科中心→职能中台（历史），福鹿事业部+十角兽→终端（11月起）
-for _t in [df, join_df, leave_df]:
+for _t in [df, join_df, leave_df, join_cum, leave_cum]:
     if '一级组织' in _t.columns:
         _t['一级组织'] = _t['一级组织'].replace({'数科中心': '职能中台'})
         _t['一级组织'] = _t['一级组织'].replace({'福鹿事业部': '终端', '十角兽': '终端'})
 
 fulltime = df[df['用工类型'] == '全职']
 
-# 11月累计
-join_mon = join_df[(join_df['入职日期'] >= '2026-11-01') & (join_df['入职日期'] <= '2026-11-30')]
-leave_mon = leave_df[(leave_df['离职日期'] >= '2026-11-01') & (leave_df['离职日期'] <= '2026-11-30')]
+# 12月累计（只用本月sheet，只统计当月）
+join_mon = join_df[(join_df['入职日期'] >= '2026-12-01') & (join_df['入职日期'] <= '2026-12-31')]
+leave_mon = leave_df[(leave_df['离职日期'] >= '2026-12-01') & (leave_df['离职日期'] <= '2026-12-31')]
 
-# 本周 11/28 - 11/30
-start_week = pd.Timestamp('2026-11-28')
-end_week = pd.Timestamp('2026-11-30')
-weekly_join = join_df[(join_df['入职日期'] >= start_week) & (join_df['入职日期'] <= end_week)]
-weekly_leave = leave_df[(leave_df['离职日期'] >= start_week) & (leave_df['离职日期'] <= end_week)]
+# 本周（合并年度累计+本月sheet，避免翻月丢上月末 or 累计表延迟）
+start_week = pd.Timestamp('2026-11-30')
+end_week = pd.Timestamp('2026-12-04')
+# 入职：年度累计（含11/30） + 本月sheet（含12月新入），按工号去重
+wj_cum = join_cum[(join_cum['入职日期'] >= start_week) & (join_cum['入职日期'] <= end_week)].copy()
+wj_this = join_df[(join_df['入职日期'] >= start_week) & (join_df['入职日期'] <= end_week)].copy()
+# 工号列名可能不同：年度累计是"员工编号"，本月是"工号"
+id_col_cum = '员工编号' if '员工编号' in wj_cum.columns else '工号'
+id_col_this = '工号' if '工号' in wj_this.columns else '员工编号'
+wj_cum['_id'] = wj_cum[id_col_cum]
+wj_this['_id'] = wj_this[id_col_this]
+weekly_join = pd.concat([wj_cum, wj_this]).drop_duplicates(subset=['_id']).drop(columns=['_id'])
+
+# 离职：年度累计（含11/30） + 本月sheet（含12月新离），统一离职日期列名+按工号去重
+wl_cum = leave_cum[(leave_cum['最后离职日'] >= start_week) & (leave_cum['最后离职日'] <= end_week)].copy()
+wl_cum = wl_cum.rename(columns={'最后离职日': '离职日期'})
+wl_this = leave_df[(leave_df['离职日期'] >= start_week) & (leave_df['离职日期'] <= end_week)].copy()
+id_col_cum_l = '员工工号' if '员工工号' in wl_cum.columns else '工号'
+id_col_this_l = '员工工号' if '员工工号' in wl_this.columns else '工号'
+wl_cum['_id'] = wl_cum[id_col_cum_l]
+wl_this['_id'] = wl_this[id_col_this_l]
+weekly_leave = pd.concat([wl_cum, wl_this]).drop_duplicates(subset=['_id']).drop(columns=['_id'])
 
 # ========== 更新 updateDate ==========
-data['updateDate'] = '2026年11月30日'
+data['updateDate'] = '2026年12月4日'
 
 # ========== 辅助函数 ==========
 def add_or_update_monthly(org_list, month, updates):
@@ -89,7 +111,7 @@ total_lc = len(leave_mon)
 total_wjc = len(weekly_join)
 total_wlc = len(weekly_leave)
 
-add_or_update_monthly(data['companyTotal'], '11月', {
+add_or_update_monthly(data['companyTotal'], '12月', {
     'startCount': total_ft + total_intern,
     'fullTime': total_ft,
     'intern': total_intern,
@@ -147,23 +169,23 @@ for new_org in org_stats:
         data['organizations'].append({'name': new_org, 'monthly': []})
 
 for org_name, stats in org_stats.items():
-    update_org_monthly(org_name, '11月', stats)
+    update_org_monthly(org_name, '12月', stats)
 
 # 福鹿事业部 11月已并入终端 → 删除11月条目，让末月停在10月（历史数据保留）
 # 同时把6月之前的 startCount/fullTime 置为 None（图表不画0值段）
-for org in data['organizations']:
-    if org['name'] == '福鹿事业部':
-        org['monthly'] = remove_month(org['monthly'], '11月')
-        for m in org['monthly']:
-            if m['month'] in ('1月','2月','3月','4月','5月'):
-                m['startCount'] = None
-                m['fullTime'] = None
-        break
-
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
 # sjsData(十角兽) 11月已并入终端 → 删除11月条目（历史数据保留）
-data['sjsData']['monthly'] = remove_month(data['sjsData']['monthly'], '11月')
-print('已将福鹿事业部和十角兽的11月条目删除，末月停留在10月')
-
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
+# SKIP: 12月不需要删福鹿/十角兽条目
 # ========== zxwSubTotal ==========
 zxw_ft = len(fulltime[fulltime['一级组织'] == '中小微事业群'])
 zxw_jc = len(join_mon[join_mon['一级组织'] == '中小微事业群'])
@@ -173,7 +195,7 @@ zxw_wlc = len(weekly_leave[weekly_leave['一级组织'] == '中小微事业群']
 
 # 更新 analysisNotes - 8月不追加备注
 
-add_or_update_monthly(data['zxwSubTotal'], '11月', {
+add_or_update_monthly(data['zxwSubTotal'], '12月', {
     'startCount': zxw_ft,
     'fullTime': zxw_ft,
     'intern': 0,
@@ -283,7 +305,7 @@ for dept_name, count in dept_counts.items():
         wjc = wjoin_by_org2.get(dept_name, 0)
         wlc = wleave_by_org2.get(dept_name, 0)
 
-    update_zxw_dept(dept_name, '11月', {
+    update_zxw_dept(dept_name, '12月', {
         'startCount': count,
         'fullTime': count,
         'intern': 0,
@@ -324,7 +346,7 @@ for dept in data['zxwSubDepartments']:
         child_df = zxw[zxw['四级组织'] == child_name]
         child_ft = len(child_df)
         child_intern = 0
-        add_or_update_monthly(child['monthly'], '11月', {
+        add_or_update_monthly(child['monthly'], '12月', {
             'startCount': child_ft + child_intern,
             'fullTime': child_ft,
             'intern': child_intern,
@@ -352,9 +374,9 @@ with open('src/data/sequence-ratio-data.json', 'r', encoding='utf-8') as f:
 seq_data['updateDate'] = data['updateDate']
 # 追加8月数据(避免重复)
 existing_seq_months = {item['month'] for item in seq_data['data']}
-if '11月' not in existing_seq_months:
+if '12月' not in existing_seq_months:
     seq_data['data'].append({
-        'month': '11月',
+        'month': '12月',
         'customerSuccess': cs_count,
         'sales': sales_count,
         'management': mgmt_count,
