@@ -918,39 +918,6 @@
       "name": "福鹿事业部",
       "monthly": [
         {
-          "month": "10月",
-          "startCount": 6,
-          "fullTime": 6,
-          "intern": 0,
-          "joinCount": 0,
-          "leaveCount": 1,
-          "netChange": -1,
-          "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 0
-        },
-        {
-          "month": "11月",
-          "startCount": 24,
-          "fullTime": 24,
-          "intern": 0,
-          "joinCount": 0,
-          "leaveCount": 2,
-          "netChange": -2,
-          "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 0
-        },
-        {
-          "month": "12月",
-          "startCount": 24,
-          "fullTime": 24,
-          "intern": 0,
-          "joinCount": 0,
-          "leaveCount": 0,
-          "netChange": 0,
-          "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 0
-        },
-        {
           "month": "1月",
           "startCount": null,
           "fullTime": null,
@@ -1043,6 +1010,39 @@
           "startCount": 8,
           "fullTime": 7,
           "intern": 1,
+          "joinCount": 0,
+          "leaveCount": 0,
+          "netChange": 0,
+          "weeklyJoinCount": 0,
+          "weeklyLeaveCount": 0
+        },
+        {
+          "month": "10月",
+          "startCount": 6,
+          "fullTime": 6,
+          "intern": 0,
+          "joinCount": 0,
+          "leaveCount": 1,
+          "netChange": -1,
+          "weeklyJoinCount": 0,
+          "weeklyLeaveCount": 0
+        },
+        {
+          "month": "11月",
+          "startCount": 24,
+          "fullTime": 24,
+          "intern": 0,
+          "joinCount": 0,
+          "leaveCount": 2,
+          "netChange": -2,
+          "weeklyJoinCount": 0,
+          "weeklyLeaveCount": 0
+        },
+        {
+          "month": "12月",
+          "startCount": 24,
+          "fullTime": 24,
+          "intern": 0,
           "joinCount": 0,
           "leaveCount": 0,
           "netChange": 0,

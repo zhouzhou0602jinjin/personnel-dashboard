@@ -174,7 +174,7 @@ for o in data['organizations']:
         existing_months = {m['month']: m for m in existing['monthly']}
         for m in o['monthly']:
             existing_months[m['month']] = m
-        existing['monthly'] = sorted(existing_months.values(), key=lambda x: x['month'])
+        existing['monthly'] = sorted(existing_months.values(), key=lambda x: int(x['month'].replace('月', '')))
 data['organizations'] = _deduped
 print(f"清理后 organizations: {[o['name'] for o in data['organizations']]}")
 
@@ -457,6 +457,16 @@ with open('src/data/sales-cs-data.json', 'w', encoding='utf-8') as f:
     json.dump(sc_data, f, ensure_ascii=False, indent=2)
 
 # 保存
+# 保存前统一排序所有 monthly（按月份数字），防止字符串序导致末月判断错误
+_month_key = lambda m: int(m['month'].replace('月', ''))
+for item in data['companyTotal']: pass  # 已是序
+for org in data['organizations']:
+    org['monthly'] = sorted(org['monthly'], key=_month_key)
+for sub in data.get('zxwSubDepartments', []):
+    sub['monthly'] = sorted(sub['monthly'], key=_month_key)
+if 'zxwSubTotal' in data:
+    data['zxwSubTotal'] = sorted(data['zxwSubTotal'], key=_month_key)
+
 with open('src/data/personnel-data.json', 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=2)
 
