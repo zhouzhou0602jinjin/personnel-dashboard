@@ -37,11 +37,11 @@ leave_df['离职日期'] = pd.to_datetime(leave_df['离职日期'])
 join_cum['入职日期'] = pd.to_datetime(join_cum['入职日期'], errors='coerce')
 leave_cum['最后离职日'] = pd.to_datetime(leave_cum['最后离职日'], errors='coerce')
 
-# 组织架构归并：数科中心→职能中台（历史），福鹿事业部+十角兽→终端（11月起）
+# 组织架构归并：数科中心→职能中台（历史），福鹿事业部+十角兽→福鹿事业部（11月起，原命名"终端"现改回"福鹿事业部"）
 for _t in [df, join_df, leave_df, join_cum, leave_cum]:
     if '一级组织' in _t.columns:
         _t['一级组织'] = _t['一级组织'].replace({'数科中心': '职能中台'})
-        _t['一级组织'] = _t['一级组织'].replace({'福鹿事业部': '终端', '十角兽': '终端'})
+        _t['一级组织'] = _t['一级组织'].replace({'福鹿事业部': '福鹿事业部', '十角兽': '福鹿事业部'})
 
 fulltime = df[df['用工类型'] == '全职']
 
@@ -50,8 +50,8 @@ join_mon = join_df[(join_df['入职日期'] >= '2026-12-01') & (join_df['入职�
 leave_mon = leave_df[(leave_df['离职日期'] >= '2026-12-01') & (leave_df['离职日期'] <= '2026-12-31')]
 
 # 本周（合并年度累计+本月sheet，避免翻月丢上月末 or 累计表延迟）
-start_week = pd.Timestamp('2026-11-30')
-end_week = pd.Timestamp('2026-12-04')
+start_week = pd.Timestamp('2026-12-07')
+end_week = pd.Timestamp('2026-12-11')
 # 入职：年度累计（含11/30） + 本月sheet（含12月新入），按工号去重
 wj_cum = join_cum[(join_cum['入职日期'] >= start_week) & (join_cum['入职日期'] <= end_week)].copy()
 wj_this = join_df[(join_df['入职日期'] >= start_week) & (join_df['入职日期'] <= end_week)].copy()
@@ -73,7 +73,7 @@ wl_this['_id'] = wl_this[id_col_this_l]
 weekly_leave = pd.concat([wl_cum, wl_this]).drop_duplicates(subset=['_id']).drop(columns=['_id'])
 
 # ========== 更新 updateDate ==========
-data['updateDate'] = '2026年12月4日'
+data['updateDate'] = '2026年12月11日'
 
 # ========== 辅助函数 ==========
 def add_or_update_monthly(org_list, month, updates):
@@ -103,7 +103,7 @@ def update_zxw_dept(dept_name, month, updates):
             return
 
 # ========== Company Total ==========
-# 注：福鹿事业部+十角兽已合并为终端（11月起），公司总计含终端
+# 注：福鹿事业部+十角兽已合并为福鹿事业部（11月起，原名"终端"）
 total_ft = len(fulltime)
 total_intern = len(df[df['用工类型'] == '实习'])
 total_jc = len(join_mon)
@@ -123,13 +123,13 @@ add_or_update_monthly(data['companyTotal'], '12月', {
 })
 
 # ========== Organizations ==========
-# 11月起：福鹿事业部+十角兽合并为"终端"
+# 11月起：福鹿事业部+十角兽合并为"福鹿事业部"（原名"终端"）
 # 从底表自动获取归并后的一级组织列表（不再硬编码）
-# 归并规则：数科中心→职能中台（历史），福鹿事业部+十角兽→终端（11月起）
+# 归并规则：数科中心→职能中台（历史），十角兽→福鹿事业部（11月起）
 all_orgs = df['一级组织'].unique().tolist()
 # 归并后的组织名：替换后得到
-mapped_orgs = df['一级组织'].replace({'数科中心': '职能中台', '福鹿事业部': '终端', '十角兽': '终端'}).unique().tolist()
-# 过滤掉已合并的旧组织（十角兽已合并到终端，它单独在 sjsData 里显示历史）
+mapped_orgs = df['一级组织'].replace({'数科中心': '职能中台', '十角兽': '福鹿事业部'}).unique().tolist()
+# 过滤掉已合并的旧组织（十角兽已合并到福鹿事业部，它单独在 sjsData 里显示历史）
 org_list = [o for o in mapped_orgs if o != '十角兽']
 
 org_stats = {}
@@ -155,12 +155,27 @@ print(f"从底表动态识别到一级组织: {list(org_stats.keys())}")
 # 清理 organizations：底表没有的组织名，且末月无有效数据（fullTime==0），删除
 # 比如之前误创建的"其他"现在底表没有了
 valid_org_names = set(org_stats.keys())
-# 数科中心/福鹿事业部是历史保留的，不在底表里但要保留
-historical_orgs = {'数科中心', '福鹿事业部'}
+# 数科中心是历史保留的，不在底表里但要保留；福鹿事业部现在底表里就有，不再算纯历史
+historical_orgs = {'数科中心'}
 data['organizations'] = [
     o for o in data['organizations']
     if o['name'] in valid_org_names or o['name'] in historical_orgs
 ]
+# 去重：如果有同名组织（如历史福鹿事业部+新合并的福鹿事业部），合并 monthly
+_seen = {}
+_deduped = []
+for o in data['organizations']:
+    if o['name'] not in _seen:
+        _seen[o['name']] = o
+        _deduped.append(o)
+    else:
+        # 合并 monthly：取并集，同月数据以后写入的为准
+        existing = _seen[o['name']]
+        existing_months = {m['month']: m for m in existing['monthly']}
+        for m in o['monthly']:
+            existing_months[m['month']] = m
+        existing['monthly'] = sorted(existing_months.values(), key=lambda x: x['month'])
+data['organizations'] = _deduped
 print(f"清理后 organizations: {[o['name'] for o in data['organizations']]}")
 
 # 确保 organizations 里有所有识别到的组织条目（先创建，后面才能更新 monthly）
@@ -171,7 +186,7 @@ for new_org in org_stats:
 for org_name, stats in org_stats.items():
     update_org_monthly(org_name, '12月', stats)
 
-# 福鹿事业部 11月已并入终端 → 删除11月条目，让末月停在10月（历史数据保留）
+# 福鹿事业部 11月已合并（原名"终端"，现改回"福鹿事业部"）→ 删除11月条目，让末月停在10月（历史数据保留）
 # 同时把6月之前的 startCount/fullTime 置为 None（图表不画0值段）
 # SKIP: 12月不需要删福鹿/十角兽条目
 # SKIP: 12月不需要删福鹿/十角兽条目
@@ -182,7 +197,7 @@ for org_name, stats in org_stats.items():
 # SKIP: 12月不需要删福鹿/十角兽条目
 # SKIP: 12月不需要删福鹿/十角兽条目
 # SKIP: 12月不需要删福鹿/十角兽条目
-# sjsData(十角兽) 11月已并入终端 → 删除11月条目（历史数据保留）
+# sjsData(十角兽) 11月已并入福鹿事业部 → 删除11月条目（历史数据保留）
 # SKIP: 12月不需要删福鹿/十角兽条目
 # SKIP: 12月不需要删福鹿/十角兽条目
 # SKIP: 12月不需要删福鹿/十角兽条目

@@ -1,13 +1,13 @@
 {
-  "updateDate": "2026年12月4日",
+  "updateDate": "2026年12月11日",
   "summary": {
-    "salesSpecialist": 63,
+    "salesSpecialist": 62,
     "salesManager": 10,
     "csManager": 8,
     "csSupervisor": 15,
-    "csSpecialist": 111,
+    "csSpecialist": 112,
     "implementSupervisor": 1,
-    "implementSpecialist": 20,
+    "implementSpecialist": 21,
     "region": "全国",
     "branch": "全国"
   },
@@ -117,7 +117,7 @@
         "salesManager": 1,
         "csManager": 0,
         "csSupervisor": 1,
-        "csSpecialist": 14,
+        "csSpecialist": 15,
         "implementSupervisor": 0,
         "implementSpecialist": 0,
         "region": "粤闽赣片区",
@@ -147,7 +147,7 @@
           "salesManager": 1,
           "csManager": 0,
           "csSupervisor": 1,
-          "csSpecialist": 6,
+          "csSpecialist": 7,
           "implementSupervisor": 0,
           "implementSpecialist": 0
         },
@@ -217,7 +217,7 @@
         "csSupervisor": 2,
         "csSpecialist": 15,
         "implementSupervisor": 1,
-        "implementSpecialist": 14,
+        "implementSpecialist": 15,
         "region": "苏皖片区",
         "branch": "苏皖片区"
       },
@@ -227,20 +227,20 @@
           "cities": [
             "南京"
           ],
-          "salesSpecialist": 7,
+          "salesSpecialist": 6,
           "salesManager": 1,
           "csManager": 1,
           "csSupervisor": 0,
           "csSpecialist": 8,
           "implementSupervisor": 1,
-          "implementSpecialist": 7
+          "implementSpecialist": 8
         },
         {
           "branch": "安徽分公司",
           "cities": [
             "合肥"
           ],
-          "salesSpecialist": 2,
+          "salesSpecialist": 3,
           "salesManager": 0,
           "csManager": 0,
           "csSupervisor": 1,
@@ -308,7 +308,7 @@
     {
       "regionName": "直辖分公司",
       "summary": {
-        "salesSpecialist": 20,
+        "salesSpecialist": 19,
         "salesManager": 3,
         "csManager": 2,
         "csSupervisor": 4,
@@ -403,7 +403,7 @@
           "cities": [
             "长沙"
           ],
-          "salesSpecialist": 3,
+          "salesSpecialist": 2,
           "salesManager": 0,
           "csManager": 0,
           "csSupervisor": 1,
