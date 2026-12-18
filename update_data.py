@@ -50,8 +50,8 @@ join_mon = join_df[(join_df['入职日期'] >= '2026-12-01') & (join_df['入职�
 leave_mon = leave_df[(leave_df['离职日期'] >= '2026-12-01') & (leave_df['离职日期'] <= '2026-12-31')]
 
 # 本周（合并年度累计+本月sheet，避免翻月丢上月末 or 累计表延迟）
-start_week = pd.Timestamp('2026-12-07')
-end_week = pd.Timestamp('2026-12-11')
+start_week = pd.Timestamp('2026-12-14')
+end_week = pd.Timestamp('2026-12-18')
 # 入职：年度累计（含11/30） + 本月sheet（含12月新入），按工号去重
 wj_cum = join_cum[(join_cum['入职日期'] >= start_week) & (join_cum['入职日期'] <= end_week)].copy()
 wj_this = join_df[(join_df['入职日期'] >= start_week) & (join_df['入职日期'] <= end_week)].copy()
@@ -73,7 +73,7 @@ wl_this['_id'] = wl_this[id_col_this_l]
 weekly_leave = pd.concat([wl_cum, wl_this]).drop_duplicates(subset=['_id']).drop(columns=['_id'])
 
 # ========== 更新 updateDate ==========
-data['updateDate'] = '2026年12月11日'
+data['updateDate'] = '2026年12月18日'
 
 # ========== 辅助函数 ==========
 def add_or_update_monthly(org_list, month, updates):

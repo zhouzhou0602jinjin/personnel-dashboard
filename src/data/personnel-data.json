@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026年12月11日",
+  "updateDate": "2026年12月18日",
   "analysisNotes": [],
   "companyTotal": [
     {
@@ -125,13 +125,13 @@
     },
     {
       "month": "12月",
-      "startCount": 514,
-      "fullTime": 512,
-      "intern": 2,
-      "joinCount": 6,
-      "leaveCount": 4,
-      "netChange": 2,
-      "weeklyJoinCount": 4,
+      "startCount": 519,
+      "fullTime": 513,
+      "intern": 6,
+      "joinCount": 13,
+      "leaveCount": 6,
+      "netChange": 7,
+      "weeklyJoinCount": 7,
       "weeklyLeaveCount": 2
     }
   ],
@@ -262,14 +262,14 @@
         },
         {
           "month": "12月",
-          "startCount": 94,
-          "fullTime": 94,
-          "intern": 0,
-          "joinCount": 0,
-          "leaveCount": 0,
-          "netChange": 0,
-          "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 0
+          "startCount": 97,
+          "fullTime": 93,
+          "intern": 4,
+          "joinCount": 4,
+          "leaveCount": 1,
+          "netChange": 3,
+          "weeklyJoinCount": 4,
+          "weeklyLeaveCount": 1
         }
       ]
     },
@@ -399,12 +399,12 @@
         },
         {
           "month": "12月",
-          "startCount": 44,
-          "fullTime": 44,
+          "startCount": 45,
+          "fullTime": 45,
           "intern": 0,
-          "joinCount": 1,
+          "joinCount": 2,
           "leaveCount": 0,
-          "netChange": 1,
+          "netChange": 2,
           "weeklyJoinCount": 1,
           "weeklyLeaveCount": 0
         }
@@ -673,14 +673,14 @@
         },
         {
           "month": "12月",
-          "startCount": 319,
-          "fullTime": 319,
+          "startCount": 320,
+          "fullTime": 320,
           "intern": 0,
-          "joinCount": 4,
-          "leaveCount": 4,
-          "netChange": 0,
-          "weeklyJoinCount": 3,
-          "weeklyLeaveCount": 2
+          "joinCount": 6,
+          "leaveCount": 5,
+          "netChange": 1,
+          "weeklyJoinCount": 2,
+          "weeklyLeaveCount": 1
         }
       ]
     },
@@ -1176,14 +1176,14 @@
     },
     {
       "month": "12月",
-      "startCount": 319,
-      "fullTime": 319,
+      "startCount": 320,
+      "fullTime": 320,
       "intern": 0,
-      "joinCount": 4,
-      "leaveCount": 4,
-      "netChange": 0,
-      "weeklyJoinCount": 3,
-      "weeklyLeaveCount": 2
+      "joinCount": 6,
+      "leaveCount": 5,
+      "netChange": 1,
+      "weeklyJoinCount": 2,
+      "weeklyLeaveCount": 1
     }
   ],
   "zxwSubDepartments": [
@@ -2446,7 +2446,7 @@
           "joinCount": 1,
           "leaveCount": 1,
           "netChange": 0,
-          "weeklyJoinCount": 1,
+          "weeklyJoinCount": 0,
           "weeklyLeaveCount": 0
         }
       ],
@@ -2720,7 +2720,7 @@
               "joinCount": 1,
               "leaveCount": 1,
               "netChange": 0,
-              "weeklyJoinCount": 1,
+              "weeklyJoinCount": 0,
               "weeklyLeaveCount": 0
             }
           ]
@@ -3567,12 +3567,12 @@
         },
         {
           "month": "12月",
-          "startCount": 52,
-          "fullTime": 52,
+          "startCount": 53,
+          "fullTime": 53,
           "intern": 0,
-          "joinCount": 3,
-          "leaveCount": 1,
-          "netChange": 2,
+          "joinCount": 5,
+          "leaveCount": 2,
+          "netChange": 3,
           "weeklyJoinCount": 2,
           "weeklyLeaveCount": 1
         }
@@ -3710,8 +3710,8 @@
               "joinCount": 2,
               "leaveCount": 1,
               "netChange": 1,
-              "weeklyJoinCount": 1,
-              "weeklyLeaveCount": 1
+              "weeklyJoinCount": 0,
+              "weeklyLeaveCount": 0
             }
           ]
         },
@@ -3841,14 +3841,14 @@
             },
             {
               "month": "12月",
-              "startCount": 11,
-              "fullTime": 11,
+              "startCount": 10,
+              "fullTime": 10,
               "intern": 0,
               "joinCount": 1,
-              "leaveCount": 0,
-              "netChange": 1,
-              "weeklyJoinCount": 1,
-              "weeklyLeaveCount": 0
+              "leaveCount": 1,
+              "netChange": 0,
+              "weeklyJoinCount": 0,
+              "weeklyLeaveCount": 1
             }
           ]
         },
@@ -3978,13 +3978,13 @@
             },
             {
               "month": "12月",
-              "startCount": 15,
-              "fullTime": 15,
+              "startCount": 17,
+              "fullTime": 17,
               "intern": 0,
-              "joinCount": 0,
+              "joinCount": 2,
               "leaveCount": 0,
-              "netChange": 0,
-              "weeklyJoinCount": 0,
+              "netChange": 2,
+              "weeklyJoinCount": 2,
               "weeklyLeaveCount": 0
             }
           ]
@@ -4701,7 +4701,7 @@
           "leaveCount": 1,
           "netChange": -1,
           "weeklyJoinCount": 0,
-          "weeklyLeaveCount": 1
+          "weeklyLeaveCount": 0
         }
       ],
       "children": [
@@ -5523,7 +5523,7 @@
               "leaveCount": 1,
               "netChange": -1,
               "weeklyJoinCount": 0,
-              "weeklyLeaveCount": 1
+              "weeklyLeaveCount": 0
             }
           ]
         },
