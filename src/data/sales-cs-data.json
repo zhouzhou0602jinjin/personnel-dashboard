@@ -1,7 +1,7 @@
 {
-  "updateDate": "2026年12月18日",
+  "updateDate": "2026年12月25日",
   "summary": {
-    "salesSpecialist": 63,
+    "salesSpecialist": 61,
     "salesManager": 10,
     "csManager": 8,
     "csSupervisor": 15,
@@ -211,7 +211,7 @@
     {
       "regionName": "苏皖片区",
       "summary": {
-        "salesSpecialist": 13,
+        "salesSpecialist": 11,
         "salesManager": 2,
         "csManager": 2,
         "csSupervisor": 2,
@@ -253,7 +253,7 @@
           "cities": [
             "苏州"
           ],
-          "salesSpecialist": 5,
+          "salesSpecialist": 3,
           "salesManager": 1,
           "csManager": 1,
           "csSupervisor": 1,
