@@ -50,8 +50,8 @@ join_mon = join_df[(join_df['入职日期'] >= '2026-12-01') & (join_df['入职�
 leave_mon = leave_df[(leave_df['离职日期'] >= '2026-12-01') & (leave_df['离职日期'] <= '2026-12-31')]
 
 # 本周（合并年度累计+本月sheet，避免翻月丢上月末 or 累计表延迟）
-start_week = pd.Timestamp('2026-12-14')
-end_week = pd.Timestamp('2026-12-18')
+start_week = pd.Timestamp('2026-12-21')
+end_week = pd.Timestamp('2026-12-25')
 # 入职：年度累计（含11/30） + 本月sheet（含12月新入），按工号去重
 wj_cum = join_cum[(join_cum['入职日期'] >= start_week) & (join_cum['入职日期'] <= end_week)].copy()
 wj_this = join_df[(join_df['入职日期'] >= start_week) & (join_df['入职日期'] <= end_week)].copy()
@@ -73,7 +73,7 @@ wl_this['_id'] = wl_this[id_col_this_l]
 weekly_leave = pd.concat([wl_cum, wl_this]).drop_duplicates(subset=['_id']).drop(columns=['_id'])
 
 # ========== 更新 updateDate ==========
-data['updateDate'] = '2026年12月18日'
+data['updateDate'] = '2026年12月25日'
 
 # ========== 辅助函数 ==========
 def add_or_update_monthly(org_list, month, updates):
@@ -388,15 +388,18 @@ with open('src/data/sequence-ratio-data.json', 'r', encoding='utf-8') as f:
 
 seq_data['updateDate'] = data['updateDate']
 # 追加8月数据(避免重复)
-existing_seq_months = {item['month'] for item in seq_data['data']}
-if '12月' not in existing_seq_months:
-    seq_data['data'].append({
-        'month': '12月',
-        'customerSuccess': cs_count,
-        'sales': sales_count,
-        'management': mgmt_count,
-        'guanMinRatio': ratio,
-    })
+existing_seq_months = {item['month']: i for i, item in enumerate(seq_data['data'])}
+new_seq = {
+    'month': '12月',
+    'customerSuccess': cs_count,
+    'sales': sales_count,
+    'management': mgmt_count,
+    'guanMinRatio': ratio,
+}
+if '12月' in existing_seq_months:
+    seq_data['data'][existing_seq_months['12月']] = new_seq
+else:
+    seq_data['data'].append(new_seq)
 
 with open('src/data/sequence-ratio-data.json', 'w', encoding='utf-8') as f:
     json.dump(seq_data, f, ensure_ascii=False, indent=2)
@@ -473,4 +476,4 @@ with open('src/data/personnel-data.json', 'w', encoding='utf-8') as f:
 print('更新完成！')
 print(f'公司总人数: {total_ft + total_intern} (全职{total_ft} + 实习{total_intern})')
 print(f'本周入职: {total_wjc}, 本周离职: {total_wlc}')
-print(f'11月累计入职: {total_jc}, 11月累计离职: {total_lc}')
+print(f'12月累计入职: {total_jc}, 12月累计离职: {total_lc}')
