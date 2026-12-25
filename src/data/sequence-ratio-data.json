@@ -1,5 +1,5 @@
 {
-  "updateDate": "2026年12月18日",
+  "updateDate": "2026年12月25日",
   "months": [
     "202601",
     "202602",
@@ -89,8 +89,8 @@
     },
     {
       "month": "12月",
-      "customerSuccess": 147,
-      "sales": 73,
+      "customerSuccess": 149,
+      "sales": 71,
       "management": 31,
       "guanMinRatio": 7.1
     }
